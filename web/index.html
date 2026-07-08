@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatoire cacao - Region de La Me</title>
+  <style>
+    :root {
+      --green: #174a2f;
+      --green-2: #2ca25f;
+      --red: #b91c1c;
+      --orange: #f59e0b;
+      --blue: #2563eb;
+      --ink: #1f2933;
+      --muted: #5f6b7a;
+      --line: #d8dee6;
+      --bg: #f5f7f4;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    header {
+      background: var(--green);
+      color: white;
+      padding: 34px 7vw 28px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      letter-spacing: 0;
+    }
+
+    header p {
+      max-width: 950px;
+      margin: 0;
+      font-size: 16px;
+      color: #e6f4ea;
+    }
+
+    nav {
+      background: white;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 7vw;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--green);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      background: white;
+    }
+
+    nav a:hover {
+      background: #eef7f0;
+      border-color: var(--green-2);
+    }
+
+    main {
+      padding: 26px 7vw 48px;
+    }
+
+    section {
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      color: var(--green);
+      margin: 0 0 14px;
+      font-size: 24px;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--green);
+      color: white;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .button:hover {
+      background: #0f3521;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .tag-green { background: #e7f6ec; color: #166534; }
+    .tag-orange { background: #fff4df; color: #92400e; }
+    .tag-red { background: #fde8e8; color: #991b1b; }
+    .tag-blue { background: #e7efff; color: #1d4ed8; }
+
+    .summary {
+      background: white;
+      border-left: 5px solid var(--green-2);
+      padding: 18px;
+      border-radius: 6px;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    ul {
+      margin-top: 8px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      background: #eef7f0;
+      color: var(--green);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 7vw;
+      background: white;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .warning {
+      background: #fff8e6;
+      border: 1px solid #f4d27a;
+      padding: 16px;
+      border-radius: 8px;
+      color: #5f4300;
+    }
+
+    @media (max-width: 700px) {
+      header h1 {
+        font-size: 25px;
+      }
+
+      nav {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Observatoire cacao de la region de La Me</h1>
+    <p>
+      Tableau de bord exploratoire sur les contraintes climatiques, la fertilite des sols
+      et la pression potentielle de l'orpaillage sur la dynamique de production de cacao
+      dans la region de La Me, Cote d'Ivoire.
+    </p>
+  </header>
+
+  <nav>
+    <a href="#cartes">Cartes</a>
+    <a href="#conclusions">Conclusions</a>
+    <a href="#sources">Sources</a>
+    <a href="#methodologie">Methodologie</a>
+    <a href="#decision">Aide a la decision</a>
+  </nav>
+
+  <main>
+    <section id="cartes">
+      <h2>Cartes interactives</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="tag tag-green">Base territoriale</span>
+          <h3>Carte administrative</h3>
+          <p>Limite de la region de La Me et principales localites.</p>
+          <a class="button" href="carte_admin_la_me.html">Ouvrir la carte</a>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-blue">Climat</span>
+          <h3>Contraintes climatiques</h3>
+          <p>Pluie, temperature moyenne, jours tres chauds et jours secs.</p>
+          <a class="button" href="carte_climat_la_me.html">Ouvrir la carte</a>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-orange">Risque cacao</span>
+          <h3>Risque climatique cacao</h3>
+          <p>Indice exploratoire combinant chaleur, secheresse et pluie moyenne.</p>
+          <a class="button" href="carte_risque_climatique_cacao.html">Ouvrir la carte</a>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-green">Sols</span>
+          <h3>Fertilite des sols</h3>
+          <p>pH, carbone organique, argile, azote et capacite d'echange cationique.</p>
+          <a class="button" href="carte_fertilite_sols_la_me.html">Ouvrir la carte</a>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-red">Orpaillage</span>
+          <h3>Pression potentielle</h3>
+          <p>Couche exploratoire sur les zones de pression potentielle a verifier.</p>
+          <a class="button" href="carte_orpaillage_pression_la_me.html">Ouvrir la carte</a>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-red">Synthese</span>
+          <h3>Carte multi-risques</h3>
+          <p>Lecture combinee climat, sols et pression potentielle de l'orpaillage.</p>
+          <a class="button" href="carte_synthese_risque_cacao_la_me.html">Ouvrir la carte</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusions">
+      <h2>Conclusions provisoires</h2>
+      <div class="summary">
+        <ul>
+          <li>Akoupe ressort comme une zone de vigilance elevee dans l'indice global exploratoire.</li>
+          <li>Adzope et Yakasse-Attobrou presentent des niveaux intermediaires selon les indicateurs combines.</li>
+          <li>Alepe apparait moins exposee au stress thermique dans les donnees NASA POWER, mais la couche de sols provisoire signale une contrainte de fertilite.</li>
+          <li>La pression potentielle de l'orpaillage doit etre consideree comme une hypothese de travail, pas comme une preuve de site confirme.</li>
+          <li>La carte de synthese aide a prioriser les enquetes terrain, la collecte de rendements cacao et l'analyse satellite.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="decision">
+      <h2>Utilite pour les decideurs</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Prioriser les zones d'enquete</h3>
+          <p>Identifier les localites ou les risques combines semblent les plus eleves.</p>
+        </div>
+        <div class="card">
+          <h3>Orienter l'appui agricole</h3>
+          <p>Cibler les zones ou les contraintes climatiques ou de fertilite peuvent reduire les rendements.</p>
+        </div>
+        <div class="card">
+          <h3>Surveiller les pressions minieres</h3>
+          <p>Planifier une verification par images Sentinel, drones, enquete terrain ou rapports administratifs.</p>
+        </div>
+        <div class="card">
+          <h3>Ameliorer la tracabilite cacao</h3>
+          <p>Croiser les futures donnees de parcelles, de cooperatives et de rendement avec les indicateurs spatiaux.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <h2>Sources de donnees</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Theme</th>
+            <th>Source</th>
+            <th>Usage dans le projet</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Limites administratives</td>
+            <td><a href="https://gadm.org" target="_blank">GADM</a></td>
+            <td>Contour de la region de La Me.</td>
+            <td>Utilise</td>
+          </tr>
+          <tr>
+            <td>Climat</td>
+            <td><a href="https://power.larc.nasa.gov" target="_blank">NASA POWER</a></td>
+            <td>Pluie, temperature, jours secs et jours tres chauds, 2015-2025.</td>
+            <td>Utilise</td>
+          </tr>
+          <tr>
+            <td>Sols</td>
+            <td><a href="https://soilgrids.org" target="_blank">SoilGrids / ISRIC</a></td>
+            <td>pH, carbone organique, argile, azote, CEC.</td>
+            <td>A remplacer par donnees reelles des que l'API repond correctement</td>
+          </tr>
+          <tr>
+            <td>Fonds cartographiques</td>
+            <td><a href="https://www.openstreetmap.org" target="_blank">OpenStreetMap</a> et CARTO</td>
+            <td>Fond de carte web.</td>
+            <td>Utilise</td>
+          </tr>
+          <tr>
+            <td>Orpaillage</td>
+            <td>Couche exploratoire provisoire</td>
+            <td>Zones de pression potentielle a verifier.</td>
+            <td>Non confirme, validation necessaire</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="methodologie">
+      <h2>Methodologie</h2>
+      <div class="warning">
+        <strong>Important :</strong> cette plateforme est un prototype d'aide a l'analyse.
+        Elle ne prouve pas directement une baisse de rendement cacao. Les resultats doivent etre
+        croises avec des donnees de production, des enquetes terrain, des donnees de cooperatives,
+        des analyses de sols et des images satellites.
+      </div>
+      <ul>
+        <li>Les donnees climatiques ont ete agregees par localite.</li>
+        <li>Les indices sont normalises entre les localites et servent a comparer les zones entre elles.</li>
+        <li>La fertilite des sols utilise actuellement des valeurs temporaires structurees.</li>
+        <li>La couche orpaillage est exploratoire et doit etre remplacee par des donnees verifiees.</li>
+        <li>La prochaine amelioration consiste a ajouter les donnees de rendement cacao et les parcelles geolocalisees.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Projet webmapping cacao La Me. Prototype realise avec Python, Folium, GeoPandas, NASA POWER, GADM, OpenStreetMap et donnees exploratoires.
+  </footer>
+</body>
+</html>
